@@ -1,13 +1,133 @@
+@import "tailwindcss";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #100b11;
+  --surface: #171018;
+  --surface-2: #1e1420;
+  --surface-3: #1a1219;
+  --stripe-a: #221826;
+  --stripe-b: #1e1420;
+  --border: #2b2030;
+  --border-2: #2f2333;
+  --divider: #271d2c;
+  --border-strong: #3a2b40;
+  --border-strong-h: #55405c;
+  --chip-bg: #1f1622;
+  --accent: #dfa0b6;
+  --accent-h: #efc0d0;
+  --status: #4f9d69;
+  --text: #efe6ea;
+  --text-strong: #f7eef2;
+  --chip-text: #e7dce2;
+  --chip-outline: #b1a5ad;
+  --date: #c4b7be;
+  --muted: #a89ba4;
+  --muted-2: #988c95;
+  --muted-3: #8e838b; /* was #8c8088 — 4.95:1 dark / only 3.98:1 in light, below WCAG AA; now 5.12:1 */
+  --muted-4: #897c84; /* was #796d75 — 3.79:1, below WCAG AA; now 4.69:1 */
+  --muted-5: #6d6169; /* decorative only — fails AA; never use for text a user needs to read (see globals.css note below) */
+  --feat-bg: #f8f1f0;
+  --feat-text: #1e1420;
+  --feat-muted: #564850;
+  --feat-muted-2: #7e7079;
+  --feat-rule: #e7d8d9;
+  --feat-rule-2: #ddc9cc;
+  --feat-border: #e1d0d2;
+  --feat-btn-bg: #1e1420;
+  --feat-btn-bg-h: #35263a;
+  --feat-btn-text: #f8f1f0;
+  --pill-bg: #f8f1f0;
+  --pill-bg-h: #ffffff;
+  --pill-text: #1e1420;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="light"] {
+  --bg: #f6f1f1;
+  --surface: #ffffff;
+  --surface-2: #fbf6f6;
+  --surface-3: #efe7e8;
+  --stripe-a: #ece2e3;
+  --stripe-b: #f5eeee;
+  --border: #e9dee0;
+  --border-2: #e2d4d7;
+  --divider: #eee3e4;
+  --border-strong: #dbcacd;
+  --border-strong-h: #b89aa2;
+  --chip-bg: #faf4f5;
+  --accent: #a94f72;
+  --accent-h: #87395a;
+  --status: #3f8a57;
+  --text: #2b2027;
+  --text-strong: #1b131a;
+  --chip-text: #3a2f36;
+  --chip-outline: #5d5158;
+  --date: #4b4047;
+  --muted: #6b5e65;
+  --muted-2: #7a6d74;
+  --muted-3: #7c7076; /* was #897c83 — 3.98:1 on --surface, below WCAG AA; now 4.75:1 */
+  --muted-4: #7f7179; /* was #93868d — 3.48:1, below WCAG AA; now 4.62:1 */
+  --muted-5: #a1949b; /* decorative only — fails AA; never use for text a user needs to read (see globals.css note below) */
+  --feat-bg: #241827;
+  --feat-text: #f8f1f0;
+  --feat-muted: #c9bcc3;
+  --feat-muted-2: #a89ba4;
+  --feat-rule: #3f2f42;
+  --feat-rule-2: #4c3952;
+  --feat-border: #4c3952;
+  --feat-btn-bg: #f8f1f0;
+  --feat-btn-bg-h: #ffffff;
+  --feat-btn-text: #241827;
+  --pill-bg: #241827;
+  --pill-bg-h: #150e17;
+  --pill-text: #f8f1f0;
+}
+
+/* Expose the design tokens above as Tailwind utilities (bg-bg, text-muted,
+   border-border, font-serif, …). "inline" keeps them pointed at the CSS
+   variables at runtime, so classes stay correct when data-theme flips. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-stripe-a: var(--stripe-a);
+  --color-stripe-b: var(--stripe-b);
+  --color-border: var(--border);
+  --color-border-2: var(--border-2);
+  --color-divider: var(--divider);
+  --color-border-strong: var(--border-strong);
+  --color-border-strong-h: var(--border-strong-h);
+  --color-chip-bg: var(--chip-bg);
+  --color-accent: var(--accent);
+  --color-accent-h: var(--accent-h);
+  --color-status: var(--status);
+  --color-text: var(--text);
+  --color-text-strong: var(--text-strong);
+  --color-chip-text: var(--chip-text);
+  --color-chip-outline: var(--chip-outline);
+  --color-date: var(--date);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-muted-3: var(--muted-3);
+  --color-muted-4: var(--muted-4);
+  --color-muted-5: var(--muted-5);
+  --color-feat-bg: var(--feat-bg);
+  --color-feat-text: var(--feat-text);
+  --color-feat-muted: var(--feat-muted);
+  --color-feat-muted-2: var(--feat-muted-2);
+  --color-feat-rule: var(--feat-rule);
+  --color-feat-rule-2: var(--feat-rule-2);
+  --color-feat-border: var(--feat-border);
+  --color-feat-btn-bg: var(--feat-btn-bg);
+  --color-feat-btn-bg-h: var(--feat-btn-bg-h);
+  --color-feat-btn-text: var(--feat-btn-text);
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-bg-h: var(--pill-bg-h);
+  --color-pill-text: var(--pill-text);
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 html {
@@ -22,28 +142,87 @@ body {
 
 body {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  background: var(--bg);
+  color: var(--text);
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+a:hover {
+  color: var(--accent-h);
+}
+
+/* Keyboard focus: a single, theme-aware ring instead of each browser's
+   mismatched default outline (which also gets visually clipped by the pill
+   buttons' border-radius). Mouse/touch users never see it. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Theme toggle: every element reads its color from the --tokens above, which
+   flip instantly when data-theme changes on <html>. Crossfade the repaint
+   instead of letting the whole page hard-cut. Paint-only properties, so this
+   is cheap even applied broadly. */
+*,
+*::before,
+*::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease,
+    fill 200ms ease, stroke 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 80ms;
+  }
+}
+
+.stripe-placeholder {
+  background-image: repeating-linear-gradient(135deg, var(--stripe-a) 0 12px, var(--stripe-b) 12px 24px);
+}
+
+/* Spotlight border: a glow that rides the card's border ring under the
+   cursor. CardSpotlight.tsx writes --spot-x/--spot-y (px, relative to the
+   card) on pointermove; this file only fades the glow in/out and masks it
+   down to the 1.5px border ring via the classic padding-box/border-box
+   mask-composite trick — never a full-card glow. */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--accent) 0%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::after {
+    transition-duration: 1ms;
   }
 }
